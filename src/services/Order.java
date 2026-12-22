@@ -60,7 +60,7 @@ public class Order {
     }
 
     public OrderItem addItem(Product product, int quantity) {
-        if ((!(status.canToMove(OrderStatus.PENDING) || status.canToMove(OrderStatus.CANCELED)))) {
+        if ((!(status.canMovTo(OrderStatus.PENDING) || status.canMovTo(OrderStatus.CANCELLED)))) {
             throw new IllegalStateException("Cannot move order " + orderID + "from" + status);
         }
         if (!status.equals(OrderStatus.PENDING)) {
@@ -69,7 +69,7 @@ public class Order {
         if (product == null) {
             throw new IllegalArgumentException("Product must not be Null");
         }
-        if (quantity < 0 || quantity > 50) {
+        if (quantity <= 0 || quantity > 50) {
             throw new IllegalArgumentException("quantity must be between 1 and 50");
         }
         for (OrderItem orderItem : items) {
@@ -115,7 +115,7 @@ public class Order {
 
     public boolean pay(PaymentMethod method) {
         if (method == null) {
-            throw new IllegalArgumentException(method.getName() + " must not be null");
+            throw new IllegalArgumentException("must not be null");
         }
         if (!status.equals(OrderStatus.PENDING)) {
             throw new IllegalStateException("Order Status must be Pending");
@@ -136,23 +136,23 @@ public class Order {
         return true;
     }
     public void ship(){
-        if (!status.canToMove(OrderStatus.SHIPPED)){
+        if (!status.canMovTo(OrderStatus.SHIPPED)){
             throw new IllegalStateException("Can not move order "+orderID+" from "+status+ " to Shipped");
         }
         status=OrderStatus.SHIPPED;
     }
     public void deliver(){
-        if (!status.canToMove(OrderStatus.DELIVERED)){
+        if (!status.canMovTo(OrderStatus.DELIVERED)){
             throw new IllegalStateException("Can not move order "+orderID+" from "+status+ " to Delivered");
         }
         status=OrderStatus.DELIVERED;
     }
     public double cancel(){
-        if(!status.canToMove(OrderStatus.CANCELED)){
+        if(!status.canMovTo(OrderStatus.CANCELLED)){
             throw new IllegalStateException("Can not move order "+orderID+" from "+status+ " to Canceled");
         }
         OrderStatus pastStatus=status;
-        status=OrderStatus.CANCELED;
+        status=OrderStatus.CANCELLED;
 
         if (pastStatus.equals(OrderStatus.PENDING)){
             return 0.0;

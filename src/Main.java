@@ -36,6 +36,7 @@ public class Main {
         while (true) {
             System.out.print(message);
             String input = sc.nextLine();
+
             int actualInput = Integer.parseInt(input);
             if (actualInput < 0) {
                 System.out.println(failureValidationMessage);
@@ -204,11 +205,9 @@ public class Main {
 
     //---------Create New Order Method---------
     public static void createNewOrder(String customerName) {
-        try {
+
             store.createOrder(customerName);
-        } catch (Exception e) {
-            System.out.println(e);
-        }
+
 
 
     }
@@ -309,6 +308,7 @@ public class Main {
         Order matchingOrder = store.findOrder(orderID);
         if (matchingOrder.getStatus() != OrderStatus.PAID) {
             System.out.println("Order " + orderID + " is not Paid");
+            return;
         }
         matchingOrder.ship();
         System.out.println("Order " + orderID + " is now " + matchingOrder.getStatus());
@@ -319,6 +319,7 @@ public class Main {
         Order matchingOrder = store.findOrder(orderID);
         if (matchingOrder.getStatus() != OrderStatus.SHIPPED) {
             System.out.println("Order " + orderID + " is not Shipped");
+            return;
         }
         matchingOrder.deliver();
         System.out.println("Order " + orderID + " is now " + matchingOrder.getStatus());

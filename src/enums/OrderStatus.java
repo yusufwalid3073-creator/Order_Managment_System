@@ -5,7 +5,7 @@ public enum OrderStatus {
     PAID("Paid, waiting to be shipped."),
     SHIPPED("Shipped, waiting to be Delivered"),
     DELIVERED("Delivered Successfully"),
-    CANCELED("Canceled");
+    CANCELLED("Canceled");
     private final String label;
 
     OrderStatus(String label) {
@@ -16,12 +16,12 @@ public enum OrderStatus {
         return label;
     }
 
-    public boolean canToMove(OrderStatus next) {
+    public boolean canMovTo(OrderStatus next) {
         return switch (this) {
-            case PENDING -> next == PAID || next == CANCELED;
-            case PAID -> next == SHIPPED || next == CANCELED;
+            case PENDING -> next == PAID || next == CANCELLED;
+            case PAID -> next == SHIPPED || next == CANCELLED;
             case SHIPPED -> next == DELIVERED;
-            case CANCELED, DELIVERED -> false;
+            case CANCELLED, DELIVERED -> false;
         };
     }
 }

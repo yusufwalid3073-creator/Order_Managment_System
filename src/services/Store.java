@@ -67,6 +67,6 @@ public class Store {
     }
 
     public List<Order> getOrders() {
-        return this.orders;
+        return List.copyOf(this.orders);
     }
 }
