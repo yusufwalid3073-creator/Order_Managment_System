@@ -27,9 +27,9 @@ public class BulkProduct extends Product {
 
     @Override
     public double calculateItemTotal(int quantity) {
+        validateQuantity(quantity);
         double totalWithoutDiscountPercent = getBasePrice() * quantity;
         double totalWithDiscountPercent = totalWithoutDiscountPercent - ((totalWithoutDiscountPercent) * (discountPercent / 100));
-        validateQuantity(quantity);
         if (bulkThreshold <= quantity) {
             return totalWithDiscountPercent;
         } return totalWithoutDiscountPercent;

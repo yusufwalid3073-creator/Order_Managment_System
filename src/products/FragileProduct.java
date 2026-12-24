@@ -4,8 +4,8 @@ public class FragileProduct extends Product{
    private final double  packagingFee;
    public FragileProduct(String id, String name,int basePrice,double packagingFee){
        super(id,name,basePrice);
-       if (packagingFee<0){
-           throw new IllegalArgumentException("Packging Fee must be positive");
+       if (packagingFee<=0){
+           throw new IllegalArgumentException("Packaging Fee must be positive");
        }
        this.packagingFee=packagingFee;
    }

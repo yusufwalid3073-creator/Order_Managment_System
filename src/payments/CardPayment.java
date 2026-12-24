@@ -8,7 +8,7 @@ public class CardPayment implements PaymentMethod {
         if (cardHolderName==null||cardHolderName.isBlank()){
             throw new IllegalArgumentException("Card Holder Name must not be empty");
         }
-        if (cardNumber.isBlank()||cardNumber.matches("\\d{16}")){
+        if (cardNumber.isBlank()||!cardNumber.matches("\\d{16}")){
             throw new IllegalArgumentException(" Card Number Must be 16 digit");
         }
         if (availableLimit<=0){

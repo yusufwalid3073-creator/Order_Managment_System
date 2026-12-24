@@ -60,7 +60,7 @@ public class Order {
     }
 
     public OrderItem addItem(Product product, int quantity) {
-        if ((!(status.canMovTo(OrderStatus.PENDING) || status.canMovTo(OrderStatus.CANCELLED)))) {
+        if ((!(status.canMoveTo(OrderStatus.PENDING) || status.canMoveTo(OrderStatus.CANCELLED)))) {
             throw new IllegalStateException("Cannot move order " + orderID + "from" + status);
         }
         if (!status.equals(OrderStatus.PENDING)) {
@@ -92,8 +92,8 @@ public class Order {
     public void removeItem(String productID) {
         if (!status.equals(OrderStatus.PENDING)) {
             throw new IllegalStateException("The Order must be Pending");
-
         }
+        if (productID==null){throw new IllegalArgumentException("Product "+productID+" is not in Order "+orderID);}
         for (int i = 0; i < items.size(); i++) {
             if (items.get(i).getProduct().getId().equalsIgnoreCase(productID)) {
 
@@ -136,19 +136,19 @@ public class Order {
         return true;
     }
     public void ship(){
-        if (!status.canMovTo(OrderStatus.SHIPPED)){
+        if (!status.canMoveTo(OrderStatus.SHIPPED)){
             throw new IllegalStateException("Can not move order "+orderID+" from "+status+ " to Shipped");
         }
         status=OrderStatus.SHIPPED;
     }
     public void deliver(){
-        if (!status.canMovTo(OrderStatus.DELIVERED)){
+        if (!status.canMoveTo(OrderStatus.DELIVERED)){
             throw new IllegalStateException("Can not move order "+orderID+" from "+status+ " to Delivered");
         }
         status=OrderStatus.DELIVERED;
     }
     public double cancel(){
-        if(!status.canMovTo(OrderStatus.CANCELLED)){
+        if(!status.canMoveTo(OrderStatus.CANCELLED)){
             throw new IllegalStateException("Can not move order "+orderID+" from "+status+ " to Canceled");
         }
         OrderStatus pastStatus=status;

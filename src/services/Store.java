@@ -14,7 +14,7 @@ public class Store {
     private int nextOrderNumber=1001;
 
     public Store() {
-        catalog.add(new RegularProduct("P1", "Wirless Mouse", 350));
+        catalog.add(new RegularProduct("P1", "Wireless Mouse", 350));
         catalog.add(new BulkProduct("P2", "USB-C Cable", 120, 5, 10));
         catalog.add(new FragileProduct("P3", "Glass Vase", 480, 30));
         catalog.add(new BulkProduct("P4", "Notebook A5", 45, 10, 15));

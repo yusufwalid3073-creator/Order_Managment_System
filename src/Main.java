@@ -205,11 +205,7 @@ public class Main {
 
     //---------Create New Order Method---------
     public static void createNewOrder(String customerName) {
-
             store.createOrder(customerName);
-
-
-
     }
 
     //---------Add product to Order---------
@@ -235,24 +231,26 @@ public class Main {
     public static void viewOrderDetails(String orderID) {
         Order matchingOrders = store.findOrder(orderID);
         List<OrderItem> orderItems = matchingOrders.getItem();
-        if (orderItems.isEmpty()) {
-            System.out.println("No item Yet");
-            System.out.println("Order Total : " + "0.00");
-            return;
-        }
+
         System.out.println("----------------------------------------------");
         System.out.printf("%-15s %s%n", "Order: "+matchingOrders.getOrderID(), "Customer Name:" + matchingOrders.getCustomerName());
         System.out.println("Status : " + matchingOrders.getStatus().getLabel());
         System.out.println("----------------------------------------------");
+        if (orderItems.isEmpty()) {
+            System.out.println("No item Yet");
+
+        }else {
         System.out.printf("%-3s %-20s %-8s %s%n", "#", "Product", "Qty", "Line Total");
+
         for (int i = 0; i < orderItems.size(); i++) {
-            System.out.printf("%-3d %-20s %-8s %s%n", (i + 1), orderItems.get(i).getProduct().getName(), orderItems.get(i).getQuantity(), orderItems.get(i).getTotal());
+            System.out.printf("%-3d %-20s %-8s %.2f%n", (i + 1), orderItems.get(i).getProduct().getName(), orderItems.get(i).getQuantity(), orderItems.get(i).getTotal());
+        }
         }
         System.out.println("----------------------------------------------");
         System.out.println("Order Total : " + String.format("%.2f", matchingOrders.calculateTotal()));
         if (matchingOrders.getStatus() != OrderStatus.PENDING) {
             System.out.println("Paid with : " + matchingOrders.getPaymentMethodName().getName());
-            System.out.println("Fee : " + matchingOrders.getPaymentFee() + " | Amount Charged : " + matchingOrders.getAmountPaid());
+            System.out.println("Fee : " + String.format("%.2f",matchingOrders.getPaymentFee()) + " | Amount Charged : " + String.format("%.2f",matchingOrders.getAmountPaid()));
 
         }
 
@@ -295,7 +293,7 @@ public class Main {
         if (matchingOrders.pay(paymentMethod)) {
 
             System.out.println("Payment successful with " + paymentMethod.getName());
-            System.out.println("Order total : " + orderTotal + " | Fee : " + matchingOrders.getPaymentFee() + " | Amount Charged : " + matchingOrders.getAmountPaid());
+            System.out.println("Order total : " + String.format("%.2f",orderTotal )+ " | Fee : " + String.format("%.2f",matchingOrders.getPaymentFee()) + " | Amount Charged : " + String.format("%.2f",matchingOrders.getAmountPaid()));
             System.out.println("Order : " + orderID + " is now : " + matchingOrders.getStatus());
         } else {
             System.out.println("Payment Declined by " + paymentMethod.getName() + ". Order " + orderID + " is still " + matchingOrders.getStatus());
@@ -345,7 +343,7 @@ public class Main {
         System.out.println("--- All Orders ---");
         System.out.printf("%-10s %-10s %-10s %-10s %s%n","Order ID","Customer","Lines","Total","Status");
         for (Order order:orders){
-            System.out.printf("%-10s %-10s %-10s %-10s %s%n",order.getOrderID(),order.getCustomerName(),(orders.indexOf(order)+1),order.calculateTotal(),order.getStatus());
+            System.out.printf("%-10s %-10s %-10s %-10s %s%n",order.getOrderID(),order.getCustomerName(),(orders.indexOf(order)+1),String.format("%.2f",order.calculateTotal()),order.getStatus());
         }
 
     }

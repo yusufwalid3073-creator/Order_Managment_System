@@ -5,7 +5,7 @@ public class WalletPayment implements PaymentMethod {
     private double balance;
 
     public WalletPayment(String phoneNumber, double balance) {
-        if (phoneNumber == null || phoneNumber.isBlank() || phoneNumber.length() != 11 || !phoneNumber.startsWith("01")) {
+        if (phoneNumber == null || phoneNumber.isBlank() || !phoneNumber.matches("\\d{11}") || !phoneNumber.startsWith("01")) {
             throw new IllegalArgumentException("Phone Number must be 11 number and start with 01");
         }
 
