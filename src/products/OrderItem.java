@@ -29,10 +29,10 @@ public class OrderItem {
     }
 
     public void increaseQuantity(int extra) {
-        if (extra < 0) {
+        if (extra <= 0) {
             throw new IllegalArgumentException("the extra quantity");
         }
-        if ((quantity+extra)<0||(quantity+extra)>50){
+        if ((quantity+extra)<=0||(quantity+extra)>50){
             throw new IllegalArgumentException("the quantity must be between 1 and 50");
         }
         quantity+=extra;

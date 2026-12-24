@@ -54,7 +54,7 @@ public class Store {
     public Order findOrder(String orderID) {
         Order matchingOrder = null;
         for (Order order : orders) {
-            if (orderID.strip().equalsIgnoreCase(order.getOrderID())) {
+            if (orderID.strip().equalsIgnoreCase(order.getOrderId())) {
                 matchingOrder = order;
                 return matchingOrder;
 
@@ -66,7 +66,7 @@ public class Store {
 
     }
 
-    public List<Order> getOrders() {
+    public List<Order> getAllOrders() {
         return List.copyOf(this.orders);
     }
 }

@@ -31,7 +31,7 @@ public class Order {
         this.status=OrderStatus.PENDING;
     }
 
-    public String getOrderID() {
+    public String getOrderId() {
         return orderID;
     }
 
@@ -39,7 +39,7 @@ public class Order {
         return customerName;
     }
 
-    public List<OrderItem> getItem() {
+    public List<OrderItem> getItems() {
         return List.copyOf(items);
     }
 
@@ -60,9 +60,6 @@ public class Order {
     }
 
     public OrderItem addItem(Product product, int quantity) {
-        if ((!(status.canMoveTo(OrderStatus.PENDING) || status.canMoveTo(OrderStatus.CANCELLED)))) {
-            throw new IllegalStateException("Cannot move order " + orderID + "from" + status);
-        }
         if (!status.equals(OrderStatus.PENDING)) {
             throw new IllegalStateException("Items can only be changed while the order is PENDING. Current status: " + status);
         }
@@ -72,20 +69,17 @@ public class Order {
         if (quantity <= 0 || quantity > 50) {
             throw new IllegalArgumentException("quantity must be between 1 and 50");
         }
+
         for (OrderItem orderItem : items) {
-            if (orderItem.getProduct().getId().equals(product.getId())) {
+            if (orderItem.getProduct().getId().equalsIgnoreCase(product.getId())) {
                 orderItem.increaseQuantity(quantity);
                 System.out.println(orderItem.getProduct().getId() + " is updated");
-                System.out.println("Added "+quantity+" x "+product.getName()+" to "+orderID+". Now : Quantity "+orderItem.getQuantity()+" line total "+String.format("%.2f", orderItem.getTotal()));
-
                 return orderItem;
             }
         }
-
         OrderItem item = new OrderItem(product, quantity);
         items.add(item);
-        System.out.println("Added "+quantity+" x "+product.getName()+" to "+orderID+". Now : Quantity "+quantity+" line total "+String.format("%.2f", item.getTotal()));
-
+        System.out.println("added..");
         return item;
     }
 

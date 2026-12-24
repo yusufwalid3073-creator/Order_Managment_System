@@ -12,7 +12,7 @@ public abstract class Product {
         if (name == null || name.isBlank()) {
             throw new IllegalArgumentException("Product Id must not be empty");
         }
-        if (basePrice < 0) {
+        if (basePrice <= 0) {
             throw new IllegalArgumentException("Product base price must be positive ");
         }
         this.id = id;

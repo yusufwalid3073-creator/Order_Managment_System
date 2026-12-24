@@ -36,14 +36,25 @@ public class Main {
         while (true) {
             System.out.print(message);
             String input = sc.nextLine();
+            int actualInput=-1;
 
-            int actualInput = Integer.parseInt(input);
+            try {
+                 actualInput = Integer.parseInt(input);
+            }catch (NumberFormatException e){
+                System.out.println("Error Please Enter a valid number.");
+                continue;
+            }
+
+
+
+
             if (actualInput < 0) {
                 System.out.println(failureValidationMessage);
 
             } else {
                 return actualInput;
             }
+
         }
     }
 
@@ -64,8 +75,14 @@ public class Main {
         while (true) {
             System.out.print(message);
             String input = sc.nextLine();
-            double actualInput = Double.parseDouble(input);
-            if (actualInput < 0) {
+            double actualInput=0;
+            try {
+                 actualInput = Double.parseDouble(input);
+            }catch ( NumberFormatException e){
+                System.out.println("Invalid Input please enter Double Number");
+            }
+
+            if (actualInput <= 0) {
                 System.out.println(failureValidationMessage);
 
             } else {
@@ -187,7 +204,7 @@ public class Main {
         } while (input != 0);
     }
 
-    //---------View Item Method---------
+    //---------1-View Item Method---------
     public static void viewProducts() {
         List<Product> products = store.getCatalog();
         System.out.println("--- Product Catalog ---");
@@ -203,37 +220,37 @@ public class Main {
         }
     }
 
-    //---------Create New Order Method---------
+    //---------2-Create New Order Method---------
     public static void createNewOrder(String customerName) {
             store.createOrder(customerName);
     }
 
-    //---------Add product to Order---------
+    //---------3-Add product to Order---------
     public static void addProductToOrder(String orderID, String productId, int quantity) {
         Order matchingOrders = store.findOrder(orderID);
         Product matchingProduct = store.findProduct(productId);
-        if (!matchingProduct.getId().equals(productId)){
 
-        }
-        matchingOrders.addItem(matchingProduct, quantity);
+       OrderItem itemsAdded =matchingOrders.addItem(matchingProduct, quantity);
+        System.out.println("Added "+quantity+" x "+matchingProduct.getName()+" to "+orderID+". Now : Quantity "+itemsAdded.getQuantity()+" line total "+String.format("%.2f", itemsAdded.getTotal()));
+
 
 
     }
 
-    //---------Remove product from order---------
+    //---------4-Remove product from order---------
     public static void removeProductFromOrder(String orderID, String productID) {
         Order matchingOrders = store.findOrder(orderID);
         matchingOrders.removeItem(productID);
 
     }
 
-    //---------View order details---------
+    //---------5-View order details---------
     public static void viewOrderDetails(String orderID) {
         Order matchingOrders = store.findOrder(orderID);
-        List<OrderItem> orderItems = matchingOrders.getItem();
+        List<OrderItem> orderItems = matchingOrders.getItems();
 
         System.out.println("----------------------------------------------");
-        System.out.printf("%-15s %s%n", "Order: "+matchingOrders.getOrderID(), "Customer Name:" + matchingOrders.getCustomerName());
+        System.out.printf("%-15s %s%n", "Order: "+matchingOrders.getOrderId(), "Customer Name:" + matchingOrders.getCustomerName());
         System.out.println("Status : " + matchingOrders.getStatus().getLabel());
         System.out.println("----------------------------------------------");
         if (orderItems.isEmpty()) {
@@ -248,7 +265,7 @@ public class Main {
         }
         System.out.println("----------------------------------------------");
         System.out.println("Order Total : " + String.format("%.2f", matchingOrders.calculateTotal()));
-        if (matchingOrders.getStatus() != OrderStatus.PENDING) {
+        if (matchingOrders.getStatus() != OrderStatus.PENDING&&matchingOrders.getStatus() != OrderStatus.CANCELLED) {
             System.out.println("Paid with : " + matchingOrders.getPaymentMethodName().getName());
             System.out.println("Fee : " + String.format("%.2f",matchingOrders.getPaymentFee()) + " | Amount Charged : " + String.format("%.2f",matchingOrders.getAmountPaid()));
 
@@ -256,7 +273,7 @@ public class Main {
 
     }
 
-    //---------Pay for order---------
+    //---------6-Pay for order---------
     public static void payForOrder(String orderID) {
         int chosenPayment = -1;
         Order matchingOrders = store.findOrder(orderID);
@@ -301,28 +318,21 @@ public class Main {
 
     }
 
-    //---------Ship order---------
+    //---------7-Ship order---------
     public static void shipOrder(String orderID) {
         Order matchingOrder = store.findOrder(orderID);
-        if (matchingOrder.getStatus() != OrderStatus.PAID) {
-            System.out.println("Order " + orderID + " is not Paid");
-            return;
-        }
+
         matchingOrder.ship();
         System.out.println("Order " + orderID + " is now " + matchingOrder.getStatus());
     }
 
-    //---------Mark order as delivered---------
+    //---------8-Mark order as delivered---------
     public static void markOrderAsDelivered(String orderID) {
         Order matchingOrder = store.findOrder(orderID);
-        if (matchingOrder.getStatus() != OrderStatus.SHIPPED) {
-            System.out.println("Order " + orderID + " is not Shipped");
-            return;
-        }
         matchingOrder.deliver();
         System.out.println("Order " + orderID + " is now " + matchingOrder.getStatus());
     }
-    //---------Cancel order---------
+    //---------9-Cancel order---------
     public static void canceled(String orderID) {
         Order matchingOrder = store.findOrder(orderID);
         double refund =matchingOrder.cancel();
@@ -332,9 +342,9 @@ public class Main {
         }
 
     }
-    //---------View all orders---------
+    //---------10-View all orders---------
     public static void viewAllOrders(){
-        List<Order>orders=store.getOrders();
+        List<Order>orders=store.getAllOrders();
         if (orders.isEmpty()){
             System.out.println("Error : No Orders Yet");
             return;
@@ -343,7 +353,7 @@ public class Main {
         System.out.println("--- All Orders ---");
         System.out.printf("%-10s %-10s %-10s %-10s %s%n","Order ID","Customer","Lines","Total","Status");
         for (Order order:orders){
-            System.out.printf("%-10s %-10s %-10s %-10s %s%n",order.getOrderID(),order.getCustomerName(),(orders.indexOf(order)+1),String.format("%.2f",order.calculateTotal()),order.getStatus());
+            System.out.printf("%-10s %-10s %-10s %-10s %s%n",order.getOrderId(),order.getCustomerName(),(orders.indexOf(order)+1),String.format("%.2f",order.calculateTotal()),order.getStatus());
         }
 
     }
